@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}PNR {{ booking.pnr }} &mdash; RailBook{% endblock %}
+
+{% block content %}
+<section class="confirmation-page">
+  <p class="confirm-headline">
+    {% if booking.status == 'Confirmed' %}Booking confirmed{% else %}Booking cancelled{% endif %}
+  </p>
+
+  <div class="ticket-full">
+    <div class="ticket-full-main">
+      <div class="ticket-full-top">
+        <div>
+          <span class="train-number">#{{ booking.train_number }}</span>
+          <h2>{{ booking.train_name }}</h2>
+        </div>
+        <span class="status-stamp status-{{ booking.status|lower }}">{{ booking.status }}</span>
+      </div>
+
+      <div class="ticket-route">
+        <div class="route-point">
+          <span class="route-time">{{ booking.departure_time }}</span>
+          <span class="route-city">{{ booking.source }}</span>
+        </div>
+        <div class="route-track" aria-hidden="true">
+          <span class="route-duration">{{ booking.journey_date }}</span>
+        </div>
+        <div class="route-point route-point-end">
+          <span class="route-time">{{ booking.arrival_time }}</span>
+          <span class="route-city">{{ booking.destination }}</span>
+        </div>
+      </div>
+
+      <div class="ticket-passenger-grid">
+        <div><span class="grid-label">Passenger</span><span class="grid-value">{{ booking.passenger_name }}</span></div>
+        <div><span class="grid-label">Age / Gender</span><span class="grid-value">{{ booking.age }} / {{ booking.gender }}</span></div>
+        <div><span class="grid-label">Class</span><span class="grid-value">{{ booking.seat_class }}</span></div>
+        <div><span class="grid-label">Seat No.</span><span class="grid-value">{{ booking.seat_number }}</span></div>
+        <div><span class="grid-label">Fare</span><span class="grid-value">&#8377;{{ booking.fare }}</span></div>
+      </div>
+    </div>
+
+    <div class="ticket-perforation ticket-perforation-vertical" aria-hidden="true"></div>
+
+    <div class="ticket-full-stub">
+      <span class="grid-label">PNR</span>
+      <span class="pnr-number">{{ booking.pnr }}</span>
+      <div class="barcode" aria-hidden="true"></div>
+      <span class="stub-note">Show this PNR at the platform</span>
+    </div>
+  </div>
+
+  <div class="confirm-actions">
+    <a href="{{ url_for('my_bookings') }}" class="btn-teal">View My Bookings</a>
+    <a href="{{ url_for('index') }}" class="btn-ghost">Book Another</a>
+  </div>
+</section>
+{% endblock %}

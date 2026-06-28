@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Search Results &mdash; RailBook{% endblock %}
+
+{% block content %}
+<section class="results-header">
+  <h2>
+    {% if source or destination %}
+      {{ source or "Anywhere" }} <span class="arrow">&rarr;</span> {{ destination or "Anywhere" }}
+    {% else %}
+      All Trains
+    {% endif %}
+  </h2>
+  {% if journey_date %}<p class="results-date">{{ journey_date }}</p>{% endif %}
+
+  <form class="refine-form" action="{{ url_for('search') }}" method="get">
+    <input type="text" name="source" placeholder="From" value="{{ source }}">
+    <input type="text" name="destination" placeholder="To" value="{{ destination }}">
+    <input type="date" name="date" value="{{ journey_date }}" min="{{ today }}">
+    <button type="submit" class="btn-teal">Refine</button>
+  </form>
+</section>
+
+<section class="ticket-list">
+  {% if results|length == 0 %}
+    <div class="empty-state">
+      <p>Koi train nahi mili in stations ke beech. Try changing your search.</p>
+    </div>
+  {% endif %}
+
+  {% for r in results %}
+    {% set t = r.train %}
+    <article class="ticket-stub">
+      <div class="ticket-main">
+        <div class="ticket-trainline">
+          <span class="train-number">#{{ t.train_number }}</span>
+          <h3 class="train-name">{{ t.name }}</h3>
+        </div>
+        <div class="ticket-route">
+          <div class="route-point">
+            <span class="route-time">{{ t.departure_time }}</span>
+            <span class="route-city">{{ t.source }}</span>
+          </div>
+          <div class="route-track" aria-hidden="true">
+            <span class="route-duration">{{ t.duration }}</span>
+          </div>
+          <div class="route-point route-point-end">
+            <span class="route-time">{{ t.arrival_time }}</span>
+            <span class="route-city">{{ t.destination }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-perforation" aria-hidden="true"></div>
+
+      <div class="ticket-classes">
+        {% for cls, info in r.availability.items() %}
+          <div class="class-row">
+            <div class="class-info">
+              <span class="class-name">{{ cls }}</span>
+              <span class="class-fare">&#8377;{{ info.fare }}</span>
+            </div>
+            {% if journey_date %}
+              <span class="class-seats {% if info.available == 0 %}seats-full{% endif %}">
+                {% if info.available > 0 %}{{ info.available }} left{% else %}Full{% endif %}
+              </span>
+              {% if info.available > 0 %}
+                <a class="btn-amber btn-small" href="{{ url_for('book', train_id=t.id, date=journey_date, seat_class=cls) }}">Book</a>
+              {% else %}
+                <span class="btn-disabled">Full</span>
+              {% endif %}
+            {% else %}
+              <a class="btn-amber btn-small" href="{{ url_for('book', train_id=t.id, seat_class=cls) }}">Book</a>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

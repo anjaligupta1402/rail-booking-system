@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}My Bookings &mdash; RailBook{% endblock %}
+
+{% block content %}
+<section class="results-header">
+  <h2>My Bookings</h2>
+</section>
+
+<section class="ticket-list">
+  {% if bookings|length == 0 %}
+    <div class="empty-state">
+      <p>Abhi tak koi booking nahi hai. <a href="{{ url_for('index') }}">Search trains</a> aur apna pehla ticket book karein.</p>
+    </div>
+  {% endif %}
+
+  {% for b in bookings %}
+    <article class="ticket-stub">
+      <div class="ticket-main">
+        <div class="ticket-trainline">
+          <span class="train-number">#{{ b.train_number }}</span>
+          <h3 class="train-name">{{ b.train_name }}</h3>
+          <span class="status-stamp status-{{ b.status|lower }}">{{ b.status }}</span>
+        </div>
+        <div class="ticket-route">
+          <div class="route-point">
+            <span class="route-time">{{ b.departure_time }}</span>
+            <span class="route-city">{{ b.source }}</span>
+          </div>
+          <div class="route-track" aria-hidden="true">
+            <span class="route-duration">{{ b.journey_date }}</span>
+          </div>
+          <div class="route-point route-point-end">
+            <span class="route-time">{{ b.arrival_time }}</span>
+            <span class="route-city">{{ b.destination }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-perforation" aria-hidden="true"></div>
+
+      <div class="ticket-classes">
+        <div class="class-row">
+          <div class="class-info">
+            <span class="class-name">{{ b.passenger_name }} &middot; {{ b.seat_class }} &middot; Seat {{ b.seat_number }}</span>
+            <span class="class-fare">PNR {{ b.pnr }}</span>
+          </div>
+          <a class="btn-teal btn-small" href="{{ url_for('confirmation', pnr=b.pnr) }}">View</a>
+          {% if b.status == 'Confirmed' %}
+            <form method="post" action="{{ url_for('cancel_booking', booking_id=b.id) }}" onsubmit="return confirm('Booking cancel karna hai?');">
+              <button type="submit" class="btn-red btn-small">Cancel</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

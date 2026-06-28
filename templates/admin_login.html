@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Login &mdash; RailBook{% endblock %}
+
+{% block content %}
+<section class="form-page form-page-narrow">
+  <div class="form-card form-card-dark">
+    <p class="eyebrow">Back office</p>
+    <h2>Admin Login</h2>
+
+    <form method="post" class="stacked-form">
+      <div class="field-row">
+        <label for="email">Admin Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="field-row">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn-amber btn-full">Login</button>
+    </form>
+    <p class="form-footer form-footer-muted">Default demo login: admin@railbook.com / admin123</p>
+  </div>
+</section>
+{% endblock %}

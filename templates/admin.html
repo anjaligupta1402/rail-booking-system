@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard &mdash; RailBook{% endblock %}
+
+{% block content %}
+<section class="results-header">
+  <h2>Admin Dashboard</h2>
+  <a href="{{ url_for('admin_logout') }}" class="btn-ghost">Logout</a>
+</section>
+
+<section class="stats-row">
+  <div class="stat-card">
+    <span class="stat-value">{{ stats.total_trains }}</span>
+    <span class="stat-label">Trains</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ stats.total_users }}</span>
+    <span class="stat-label">Users</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-value">{{ stats.total_bookings }}</span>
+    <span class="stat-label">Active Bookings</span>
+  </div>
+  <div class="stat-card stat-card-accent">
+    <span class="stat-value">&#8377;{{ stats.revenue }}</span>
+    <span class="stat-label">Revenue</span>
+  </div>
+</section>
+
+<section class="form-page form-page-full">
+  <div class="form-card">
+    <p class="eyebrow">Add a new train</p>
+    <form method="post" class="stacked-form admin-grid-form">
+      <div><label>Train Number</label><input type="text" name="train_number" required></div>
+      <div><label>Train Name</label><input type="text" name="name" required></div>
+      <div><label>Source</label><input type="text" name="source" required></div>
+      <div><label>Destination</label><input type="text" name="destination" required></div>
+      <div><label>Departure Time</label><input type="time" name="departure_time" required></div>
+      <div><label>Arrival Time</label><input type="time" name="arrival_time" required></div>
+      <div><label>Duration</label><input type="text" name="duration" placeholder="e.g. 12h 30m" required></div>
+      <div><label>Sleeper Seats</label><input type="number" name="seats_sleeper" min="0" value="0" required></div>
+      <div><label>AC3 Seats</label><input type="number" name="seats_ac3" min="0" value="0" required></div>
+      <div><label>AC2 Seats</label><input type="number" name="seats_ac2" min="0" value="0" required></div>
+      <div><label>Sleeper Fare</label><input type="number" name="fare_sleeper" min="0" value="0" required></div>
+      <div><label>AC3 Fare</label><input type="number" name="fare_ac3" min="0" value="0" required></div>
+      <div><label>AC2 Fare</label><input type="number" name="fare_ac2" min="0" value="0" required></div>
+      <button type="submit" class="btn-amber admin-grid-submit">Add Train</button>
+    </form>
+  </div>
+</section>
+
+<section class="admin-table-section">
+  <p class="section-label">All Bookings</p>
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr><th>PNR</th><th>User</th><th>Train</th><th>Date</th><th>Class</th><th>Seat</th><th>Fare</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td class="mono">{{ b.pnr }}</td>
+          <td>{{ b.user_name }}</td>
+          <td>{{ b.train_name }}</td>
+          <td>{{ b.journey_date }}</td>
+          <td>{{ b.seat_class }}</td>
+          <td>{{ b.seat_number }}</td>
+          <td>&#8377;{{ b.fare }}</td>
+          <td><span class="status-stamp status-{{ b.status|lower }}">{{ b.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

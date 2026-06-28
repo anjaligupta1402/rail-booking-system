@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}RailBook &mdash; Search Trains{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Platform 1 &mdash; Departures</p>
+    <h1>Book your journey,<br>one ticket at a time.</h1>
+    <p class="hero-sub">Search across routes, check live seat availability, and hold a confirmed PNR in seconds.</p>
+  </div>
+
+  <form class="search-board" action="{{ url_for('search') }}" method="get">
+    <div class="board-row">
+      <div class="board-field">
+        <label for="source">From</label>
+        <input type="text" id="source" name="source" placeholder="e.g. Howrah" autocomplete="off">
+      </div>
+      <div class="board-swap" aria-hidden="true">&#8644;</div>
+      <div class="board-field">
+        <label for="destination">To</label>
+        <input type="text" id="destination" name="destination" placeholder="e.g. New Delhi" autocomplete="off">
+      </div>
+    </div>
+    <div class="board-row">
+      <div class="board-field">
+        <label for="date">Date of Journey</label>
+        <input type="date" id="date" name="date" min="{{ today }}" value="{{ today }}">
+      </div>
+      <button type="submit" class="btn-amber board-submit">Find Trains</button>
+    </div>
+  </form>
+</section>
+
+<section class="quick-routes">
+  <p class="section-label">Popular routes</p>
+  <div class="route-chips">
+    <a class="chip" href="{{ url_for('search', source='Howrah', destination='New Delhi') }}">Howrah &rarr; New Delhi</a>
+    <a class="chip" href="{{ url_for('search', source='Mumbai Central', destination='New Delhi') }}">Mumbai &rarr; New Delhi</a>
+    <a class="chip" href="{{ url_for('search', source='New Delhi', destination='Amritsar') }}">Delhi &rarr; Amritsar</a>
+    <a class="chip" href="{{ url_for('search', source='Howrah', destination='Chennai Central') }}">Howrah &rarr; Chennai</a>
+  </div>
+</section>
+{% endblock %}

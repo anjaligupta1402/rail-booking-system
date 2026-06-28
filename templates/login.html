@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Login &mdash; RailBook{% endblock %}
+
+{% block content %}
+<section class="form-page form-page-narrow">
+  <div class="form-card">
+    <p class="eyebrow">Welcome back</p>
+    <h2>Login to RailBook</h2>
+
+    <form method="post" class="stacked-form">
+      <div class="field-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="field-row">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <button type="submit" class="btn-amber btn-full">Login</button>
+    </form>
+
+    <p class="form-footer">Naya account banana hai? <a href="{{ url_for('register') }}">Sign up here</a></p>
+  </div>
+</section>
+{% endblock %}
